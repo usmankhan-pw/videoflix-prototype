@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VideoFlix - Modern Video Streaming Platform</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-black: #0a0a0a;
+    --secondary-black: #1a1a1a;
+    --accent-red: #e50914;
+    --accent-red-hover: #f40612;
+    --dark-red: #8b0000;
+    --text-white: #ffffff;
+    --text-gray: #b3b3b3;
+    --card-bg: #1f1f1f;
+    --border-color: #333;
+    --gradient-red: linear-gradient(135deg, #e50914 0%, #8b0000 100%);
+    --shadow-3d: 0 10px 30px rgba(229, 9, 20, 0.3);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+    color: var(--text-white);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 280px 1fr 320px;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1920px;
+    margin: 0 auto;
+    min-height: 100vh;
+}
+
+.left-sidebar {
+    background: var(--secondary-black);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+    border: 1px solid var(--border-color);
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+}
+
+.left-sidebar:hover {
+    transform: translateZ(10px);
+}
+
+.logo-section {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--accent-red);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.logo-icon {
+    font-size: 32px;
+    color: var(--accent-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: var(--gradient-red);
+    border-radius: 12px;
+    box-shadow: var(--shadow-3d);
+}
+
+.logo-text {
+    font-size: 28px;
+    font-weight: 700;
+    background: var(--gradient-red);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 1px;
+}
+
+.ads-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.ad-box {
+    background: linear-gradient(135deg, var(--card-bg) 0%, #2a2a2a 100%);
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 120px;
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    transform-style: preserve-3d;
+}
+
+.ad-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(229, 9, 20, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.ad-box:hover::before {
+    left: 100%;
+}
+
+.ad-box:hover {
+    transform: translateY(-5px) translateZ(10px);
+    box-shadow: var(--shadow-3d);
+    border-color: var(--accent-red);
+}
+
+.ad-content {
+    position: relative;
+    z-index: 1;
+}
+
+.ad-label {
+    display: inline-block;
+    background: var(--accent-red);
+    color: var(--text-white);
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.ad-content h4 {
+    font-size: 16px;
+    margin-bottom: 5px;
+    color: var(--text-white);
+}
+
+.ad-content p {
+    font-size: 13px;
+    color: var(--text-gray);
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.header {
+    background: var(--secondary-black);
+    border-radius: 15px;
+    padding: 20px 30px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border-color);
+}
+
+.navigation {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.nav-link {
+    color: var(--text-gray);
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 8px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: var(--gradient-red);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--text-white);
+}
+
+.nav-link.active::after,
+.nav-link:hover::after {
+    width: 80%;
+}
+
+.main-video-section {
+    background: var(--secondary-black);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--border-color);
+}
+
+.video-player {
+    position: relative;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-3d);
+}
+
+.video-placeholder {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background: var(--gradient-red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 30px rgba(229, 9, 20, 0.6);
+    z-index: 2;
+}
+
+.play-button:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+    box-shadow: 0 0 50px rgba(229, 9, 20, 0.8);
+}
+
+.play-button span {
+    font-size: 32px;
+    color: var(--text-white);
+    margin-left: 5px;
+}
+
+.video-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 25px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    z-index: 1;
+}
+
+.video-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.video-info {
+    font-size: 14px;
+    color: var(--text-gray);
+}
+
+.video-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    background: #141414;
+    border-top: 1px solid var(--border-color);
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    color: var(--text-white);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.control-btn:hover {
+    background: var(--accent-red);
+    transform: scale(1.1);
+}
+
+.progress-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--border-color);
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 35%;
+    background: var(--gradient-red);
+    border-radius: 3px;
+    position: relative;
+    transition: width 0.3s ease;
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    background: var(--accent-red);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(229, 9, 20, 0.8);
+}
+
+.time-display {
+    font-size: 13px;
+    color: var(--text-gray);
+    min-width: 100px;
+}
+
+.recommended-section {
+    background: var(--secondary-black);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border-color);
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: var(--text-white);
+    position: relative;
+    padding-left: 15px;
+}
+
+.section-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 25px;
+    background: var(--gradient-red);
+    border-radius: 3px;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.video-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+    transform-style: preserve-3d;
+}
+
+.video-card:hover {
+    transform: translateY(-8px) translateZ(10px);
+    box-shadow: var(--shadow-3d);
+    border-color: var(--accent-red);
+}
+
+.video-thumbnail {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    background: linear-gradient(135deg, #2a2a2a 0%, #3a3a3a 100%);
+    overflow: hidden;
+}
+
+.thumbnail-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+    transition: transform 0.3s ease;
+}
+
+.video-card:hover .thumbnail-placeholder {
+    transform: scale(1.1);
+}
+
+.thumb-play {
+    font-size: 40px;
+    color: var(--text-white);
+    opacity: 0.7;
+    transition: all 0.3s ease;
+}
+
+.video-card:hover .thumb-play {
+    opacity: 1;
+    color: var(--accent-red);
+    transform: scale(1.2);
+}
+
+.video-duration {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.8);
+    color: var(--text-white);
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.video-details {
+    padding: 15px;
+}
+
+.video-details h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-white);
+    line-height: 1.4;
+}
+
+.video-meta {
+    font-size: 13px;
+    color: var(--text-gray);
+}
+
+.right-sidebar {
+    background: var(--secondary-black);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+    border: 1px solid var(--border-color);
+    transform-style: preserve-3d;
+}
+
+.payment-section {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.payment-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-bottom: 5px;
+    background: var(--gradient-red);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subscription-card {
+    background: linear-gradient(135deg, #1f1f1f 0%, #2a2a2a 100%);
+    border-radius: 12px;
+    padding: 25px;
+    border: 2px solid var(--accent-red);
+    box-shadow: var(--shadow-3d);
+    transition: all 0.3s ease;
+}
+
+.subscription-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(229, 9, 20, 0.4);
+}
+
+.sub-header {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sub-header h4 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.sub-price {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--accent-red);
+}
+
+.sub-price span {
+    font-size: 16px;
+    color: var(--text-gray);
+    font-weight: 400;
+}
+
+.sub-features {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.sub-features li {
+    padding: 8px 0;
+    font-size: 14px;
+    color: var(--text-gray);
+}
+
+.subscribe-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--gradient-red);
+    color: var(--text-white);
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-3d);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.subscribe-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(229, 9, 20, 0.5);
+}
+
+.payment-methods {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.payment-subtitle {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--text-white);
+}
+
+.payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--secondary-black);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.payment-option:hover {
+    border-color: var(--accent-red);
+    transform: translateX(5px);
+}
+
+.payment-icon {
+    font-size: 24px;
+}
+
+.payment-option span:last-child {
+    font-size: 14px;
+    color: var(--text-gray);
+}
+
+.quick-stats {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.stats-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--text-white);
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.stat-item:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: var(--text-gray);
+}
+
+.stat-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent-red);
+}
+
+@media (max-width: 1400px) {
+    .container {
+        grid-template-columns: 250px 1fr 280px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .left-sidebar,
+    .right-sidebar {
+        position: relative;
+        top: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+        gap: 15px;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .navigation {
+        gap: 20px;
+    }
+
+    .nav-link {
+        font-size: 16px;
+        padding: 8px 15px;
+    }
+}
+
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--primary-black);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent-red);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-red-hover);
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(229, 9, 20, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(229, 9, 20, 0.6);
+    }
+}
+
+.play-button {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.logo-icon {
+    animation: glow 3s ease-in-out infinite;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <aside class="left-sidebar">
+            <div class="logo-section">
+                <div class="logo">
+                    <span class="logo-icon">▶</span>
+                    <span class="logo-text">VideoFlix</span>
+                </div>
+            </div>
+
+            <div class="ads-container">
+                <div class="ad-box ad-1">
+                    <div class="ad-content">
+                        <p class="ad-label">AD</p>
+                        <h4>Premium Upgrade</h4>
+                        <p>Go ad-free today!</p>
+                    </div>
+                </div>
+                <div class="ad-box ad-2">
+                    <div class="ad-content">
+                        <p class="ad-label">AD</p>
+                        <h4>New Release</h4>
+                        <p>Watch exclusive content</p>
+                    </div>
+                </div>
+                <div class="ad-box ad-3">
+                    <div class="ad-content">
+                        <p class="ad-label">AD</p>
+                        <h4>Special Offer</h4>
+                        <p>50% off this week</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <nav class="navigation">
+                    <a href="#gallery" class="nav-link active">Gallery</a>
+                    <a href="#services" class="nav-link">Services</a>
+                    <a href="#about" class="nav-link">About</a>
+                </nav>
+            </header>
+
+            <section class="main-video-section">
+                <div class="video-player">
+                    <div class="video-placeholder">
+                        <div class="play-button">
+                            <span>▶</span>
+                        </div>
+                        <div class="video-overlay">
+                            <h2 class="video-title">Featured Video Title</h2>
+                            <p class="video-info">4.2M views • 2 days ago</p>
+                        </div>
+                    </div>
+                    <div class="video-controls">
+                        <button class="control-btn play-pause">▶</button>
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <span class="time-display">0:00 / 10:30</span>
+                        <button class="control-btn volume">🔊</button>
+                        <button class="control-btn fullscreen">⛶</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="recommended-section">
+                <h3 class="section-title">Recommended Videos</h3>
+                <div class="video-grid">
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <div class="thumbnail-placeholder">
+                                <span class="thumb-play">▶</span>
+                            </div>
+                            <span class="video-duration">10:30</span>
+                        </div>
+                        <div class="video-details">
+                            <h4>Video Title One</h4>
+                            <p class="video-meta">1.2M views • 1 day ago</p>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <div class="thumbnail-placeholder">
+                                <span class="thumb-play">▶</span>
+                            </div>
+                            <span class="video-duration">15:45</span>
+                        </div>
+                        <div class="video-details">
+                            <h4>Video Title Two</h4>
+                            <p class="video-meta">890K views • 3 days ago</p>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <div class="thumbnail-placeholder">
+                                <span class="thumb-play">▶</span>
+                            </div>
+                            <span class="video-duration">8:20</span>
+                        </div>
+                        <div class="video-details">
+                            <h4>Video Title Three</h4>
+                            <p class="video-meta">2.5M views • 5 days ago</p>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <div class="thumbnail-placeholder">
+                                <span class="thumb-play">▶</span>
+                            </div>
+                            <span class="video-duration">12:10</span>
+                        </div>
+                        <div class="video-details">
+                            <h4>Video Title Four</h4>
+                            <p class="video-meta">650K views • 1 week ago</p>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <div class="thumbnail-placeholder">
+                                <span class="thumb-play">▶</span>
+                            </div>
+                            <span class="video-duration">20:35</span>
+                        </div>
+                        <div class="video-details">
+                            <h4>Video Title Five</h4>
+                            <p class="video-meta">3.1M views • 2 weeks ago</p>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <div class="thumbnail-placeholder">
+                                <span class="thumb-play">▶</span>
+                            </div>
+                            <span class="video-duration">7:55</span>
+                        </div>
+                        <div class="video-details">
+                            <h4>Video Title Six</h4>
+                            <p class="video-meta">1.8M views • 3 weeks ago</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <aside class="right-sidebar">
+            <div class="payment-section">
+                <h3 class="payment-title">Payment & Subscription</h3>
+
+                <div class="subscription-card">
+                    <div class="sub-header">
+                        <h4>Premium Plan</h4>
+                        <p class="sub-price">$12.99<span>/month</span></p>
+                    </div>
+                    <ul class="sub-features">
+                        <li>✓ Ad-free experience</li>
+                        <li>✓ 4K Ultra HD quality</li>
+                        <li>✓ Download offline</li>
+                        <li>✓ Unlimited streaming</li>
+                        <li>✓ 5 devices support</li>
+                    </ul>
+                    <button class="subscribe-btn">Subscribe Now</button>
+                </div>
+
+                <div class="payment-methods">
+                    <h4 class="payment-subtitle">Payment Methods</h4>
+                    <div class="payment-options">
+                        <div class="payment-option">
+                            <span class="payment-icon">💳</span>
+                            <span>Credit Card</span>
+                        </div>
+                        <div class="payment-option">
+                            <span class="payment-icon">🏦</span>
+                            <span>Bank Transfer</span>
+                        </div>
+                        <div class="payment-option">
+                            <span class="payment-icon">📱</span>
+                            <span>Digital Wallet</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-stats">
+                    <h4 class="stats-title">Your Stats</h4>
+                    <div class="stat-item">
+                        <span class="stat-label">Watch Time</span>
+                        <span class="stat-value">124 hours</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Videos Watched</span>
+                        <span class="stat-value">342</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Favorites</span>
+                        <span class="stat-value">28</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    initializeVideoPlayer();
+    initializeNavigation();
+    initializeRecommendedVideos();
+    initializeSubscription();
+    initializeAds();
+});
+
+function initializeVideoPlayer() {
+    const playButton = document.querySelector('.play-button');
+    const videoPlaceholder = document.querySelector('.video-placeholder');
+    const playPauseBtn = document.querySelector('.play-pause');
+    const progressBar = document.querySelector('.progress-bar');
+    const progressFill = document.querySelector('.progress-fill');
+    const volumeBtn = document.querySelector('.volume');
+    const fullscreenBtn = document.querySelector('.fullscreen');
+
+    let isPlaying = false;
+    let currentTime = 0;
+    let duration = 630;
+    let volume = 100;
+    let isMuted = false;
+
+    const togglePlayPause = () => {
+        isPlaying = !isPlaying;
+        playPauseBtn.textContent = isPlaying ? '⏸' : '▶';
+        playButton.style.display = isPlaying ? 'none' : 'flex';
+
+        if (isPlaying) {
+            startVideoPlayback();
+        } else {
+            stopVideoPlayback();
+        }
+    };
+
+    playButton.addEventListener('click', togglePlayPause);
+    playPauseBtn.addEventListener('click', togglePlayPause);
+    videoPlaceholder.addEventListener('click', togglePlayPause);
+
+    let playbackInterval;
+
+    function startVideoPlayback() {
+        playbackInterval = setInterval(() => {
+            if (currentTime < duration) {
+                currentTime++;
+                updateProgressBar();
+                updateTimeDisplay();
+            } else {
+                stopVideoPlayback();
+                isPlaying = false;
+                playPauseBtn.textContent = '▶';
+                playButton.style.display = 'flex';
+                currentTime = 0;
+            }
+        }, 1000);
+    }
+
+    function stopVideoPlayback() {
+        clearInterval(playbackInterval);
+    }
+
+    function updateProgressBar() {
+        const percentage = (currentTime / duration) * 100;
+        progressFill.style.width = percentage + '%';
+    }
+
+    function updateTimeDisplay() {
+        const timeDisplay = document.querySelector('.time-display');
+        const current = formatTime(currentTime);
+        const total = formatTime(duration);
+        timeDisplay.textContent = `${current} / ${total}`;
+    }
+
+    function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    progressBar.addEventListener('click', (e) => {
+        const rect = progressBar.getBoundingClientRect();
+        const pos = (e.clientX - rect.left) / rect.width;
+        currentTime = Math.floor(pos * duration);
+        updateProgressBar();
+        updateTimeDisplay();
+    });
+
+    volumeBtn.addEventListener('click', () => {
+        isMuted = !isMuted;
+        volumeBtn.textContent = isMuted ? '🔇' : '🔊';
+        volumeBtn.style.color = isMuted ? '#888' : '#fff';
+    });
+
+    fullscreenBtn.addEventListener('click', () => {
+        const videoPlayer = document.querySelector('.video-player');
+
+        if (!document.fullscreenElement) {
+            videoPlayer.requestFullscreen().catch(err => {
+                console.log('Fullscreen error:', err);
+            });
+            fullscreenBtn.textContent = '⛶';
+        } else {
+            document.exitFullscreen();
+            fullscreenBtn.textContent = '⛶';
+        }
+    });
+
+    updateTimeDisplay();
+}
+
+function initializeNavigation() {
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            navLinks.forEach(l => l.classList.remove('active'));
+
+            link.classList.add('active');
+
+            const target = link.getAttribute('href').substring(1);
+
+            showNotification(`Navigated to ${capitalizeFirst(target)}`);
+
+            console.log(`Navigating to: ${target}`);
+        });
+    });
+}
+
+function initializeRecommendedVideos() {
+    const videoCards = document.querySelectorAll('.video-card');
+
+    videoCards.forEach((card, index) => {
+        card.addEventListener('click', () => {
+            const title = card.querySelector('h4').textContent;
+            const videoPlayer = document.querySelector('.video-title');
+            const videoInfo = document.querySelector('.video-info');
+
+            videoPlayer.textContent = title;
+            videoInfo.textContent = card.querySelector('.video-meta').textContent;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            showNotification(`Now playing: ${title}`);
+
+            card.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                card.style.transform = '';
+            }, 200);
+        });
+
+        const thumbPlay = card.querySelector('.thumb-play');
+        card.addEventListener('mouseenter', () => {
+            thumbPlay.style.transform = 'scale(1.2)';
+        });
+
+        card.addEventListener('mouseleave', () => {
+            thumbPlay.style.transform = '';
+        });
+    });
+}
+
+function initializeSubscription() {
+    const subscribeBtn = document.querySelector('.subscribe-btn');
+    const paymentOptions = document.querySelectorAll('.payment-option');
+
+    let selectedPaymentMethod = null;
+
+    subscribeBtn.addEventListener('click', () => {
+        if (!selectedPaymentMethod) {
+            showNotification('Please select a payment method first', 'warning');
+            highlightPaymentMethods();
+        } else {
+            showSubscriptionModal();
+        }
+    });
+
+    paymentOptions.forEach(option => {
+        option.addEventListener('click', () => {
+            paymentOptions.forEach(opt => {
+                opt.style.borderColor = 'var(--border-color)';
+                opt.style.background = 'var(--secondary-black)';
+            });
+
+            option.style.borderColor = 'var(--accent-red)';
+            option.style.background = '#2a2a2a';
+
+            selectedPaymentMethod = option.querySelector('span:last-child').textContent;
+            showNotification(`Selected: ${selectedPaymentMethod}`, 'success');
+        });
+    });
+}
+
+function highlightPaymentMethods() {
+    const paymentOptions = document.querySelectorAll('.payment-option');
+    paymentOptions.forEach(option => {
+        option.style.animation = 'pulse 0.5s ease-in-out 3';
+    });
+}
+
+function showSubscriptionModal() {
+    const modal = document.createElement('div');
+    modal.className = 'subscription-modal';
+    modal.innerHTML = `
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirm Subscription</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>You're about to subscribe to <strong>Premium Plan</strong></p>
+                <p>Payment Method: <strong>${document.querySelector('.payment-option[style*="accent-red"]')?.querySelector('span:last-child')?.textContent || 'Not Selected'}</strong></p>
+                <p class="price-display">Total: <span>$12.99/month</span></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel">Cancel</button>
+                <button class="btn-confirm">Confirm Payment</button>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+
+    const style = document.createElement('style');
+    style.textContent = `
+        .subscription-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: var(--secondary-black);
+            border: 2px solid var(--accent-red);
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(229, 9, 20, 0.5);
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-header {
+            padding: 25px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 24px;
+            color: var(--text-white);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 32px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--accent-red);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 30px 25px;
+        }
+
+        .modal-body p {
+            margin-bottom: 15px;
+            color: var(--text-gray);
+            font-size: 16px;
+        }
+
+        .price-display {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-top: 20px;
+        }
+
+        .price-display span {
+            color: var(--accent-red);
+        }
+
+        .modal-footer {
+            padding: 25px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+        }
+
+        .btn-cancel,
+        .btn-confirm {
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-cancel {
+            background: var(--card-bg);
+            color: var(--text-white);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-cancel:hover {
+            background: var(--border-color);
+        }
+
+        .btn-confirm {
+            background: var(--gradient-red);
+            color: var(--text-white);
+            box-shadow: var(--shadow-3d);
+        }
+
+        .btn-confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(229, 9, 20, 0.6);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+
+    const closeBtn = modal.querySelector('.close-modal');
+    const cancelBtn = modal.querySelector('.btn-cancel');
+    const confirmBtn = modal.querySelector('.btn-confirm');
+
+    const closeModal = () => {
+        modal.style.animation = 'fadeOut 0.3s ease';
+        setTimeout(() => modal.remove(), 300);
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    cancelBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+
+    confirmBtn.addEventListener('click', () => {
+        showNotification('Subscription Successful! Welcome to Premium!', 'success');
+        closeModal();
+
+        subscribeBtn.textContent = 'Premium Active ✓';
+        subscribeBtn.style.background = '#2a7c2e';
+        subscribeBtn.disabled = true;
+    });
+}
+
+function initializeAds() {
+    const adBoxes = document.querySelectorAll('.ad-box');
+
+    adBoxes.forEach((ad, index) => {
+        ad.addEventListener('click', () => {
+            const adTitle = ad.querySelector('h4').textContent;
+            showNotification(`Ad clicked: ${adTitle}`, 'info');
+
+            console.log(`Ad ${index + 1} clicked: ${adTitle}`);
+        });
+    });
+}
+
+function showNotification(message, type = 'info') {
+    const existingNotification = document.querySelector('.notification');
+    if (existingNotification) {
+        existingNotification.remove();
+    }
+
+    const notification = document.createElement('div');
+    notification.className = `notification notification-${type}`;
+    notification.textContent = message;
+
+    const style = document.createElement('style');
+    if (!document.querySelector('#notification-style')) {
+        style.id = 'notification-style';
+        style.textContent = `
+            .notification {
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 25px;
+                background: var(--secondary-black);
+                color: var(--text-white);
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+                z-index: 9999;
+                animation: slideInRight 0.3s ease, slideOutRight 0.3s ease 2.7s;
+                border-left: 4px solid var(--accent-red);
+                font-size: 14px;
+                font-weight: 500;
+                max-width: 350px;
+            }
+
+            .notification-success {
+                border-left-color: #2a7c2e;
+            }
+
+            .notification-warning {
+                border-left-color: #ff9800;
+            }
+
+            .notification-info {
+                border-left-color: #2196f3;
+            }
+
+            @keyframes slideInRight {
+                from {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+
+            @keyframes slideOutRight {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    document.body.appendChild(notification);
+
+    setTimeout(() => {
+        notification.remove();
+    }, 3000);
+}
+
+function capitalizeFirst(str) {
+    return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
+const observerOptions = {
+    root: null,
+    rootMargin: '50px',
+    threshold: 0.1
+};
+
+const videoObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, observerOptions);
+
+document.querySelectorAll('.video-card').forEach(card => {
+    videoObserver.observe(card);
+});
+
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        showNotification('Welcome to VideoFlix! Enjoy unlimited streaming.', 'success');
+    }, 1000);
+});
+
+console.log('🎬 VideoFlix initialized successfully!');
+    </script>
+</body>
+</html>
